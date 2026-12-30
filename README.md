@@ -36,6 +36,102 @@ Jednosouborová verze (vše vložené, otevře se i offline dvojklikem, dá se p
 python3 build.py           # → dist/eklub.html
 ```
 
+## Jak program funguje
+
+Jedna statická stránka pro zájemce o kurzy angličtiny. Skripty ji oživují, ale obsah je celý
+v HTML a funguje i bez nich.
+
+**Vstup:** `index.html`, kliknutí, scrollování a text ve formuláři
+**Výstup:** hotová stránka; po odeslání formuláře otevřený e-mail na `eklub@eklub.cz`
+
+```
+STRÁNKA eKLUB
+|
++-- V hlavičce: zapnout animace                        [skript v <head>]
+|      IF prohlížeč je umí a návštěvník nechce omezit pohyb?
+|         yes -> třída ek-motion na <html>; když do 3 s nenaběhne motion.js, zase ji sundat
+|         no  -> nic, stránka zůstane v klidu
+|
++-- KRESBY                                             [eklub.js: hydrate]
+|      vložit filtr pro „ručně kreslené“ obrysy        [addRoughFilter]
+|      FOR EACH data-ek-icon -> nakreslit ikonu        [drawIcon, icon]
+|      FOR EACH data-ek-logo -> nakreslit logo         [drawLogo]
+|
++-- CHOVÁNÍ STRÁNKY                                    [main.js: startPage]
+|   |
+|   +-- 1. Nakreslit ikony a logo                      [Eklub.hydrate]
+|   |
+|   +-- 2. Mobilní menu                                [setUpMobileMenu]
+|   |      tlačítko otevírá a zavírá; odkaz a klávesa Esc zavírají
+|   |
+|   +-- 3. Odkazy, které předvolí téma                 [setUpTopicLinks]
+|   |
+|   +-- 4. Kontaktní formulář                          [setUpContactForm]
+|          po odeslání:
+|          přečíst pole                                [readForm]
+|          složit zprávu a otevřít e-mail              [messageText, mailtoLink]
+|          napsat, že zprávu zbývá odeslat             [showSentNote]
+|
++-- ANIMACE                                            [motion.js: startMotion]
+    |
+    +-- 1. Menu podle čtené sekce                      [followSectionsInMenu, currentSection]
+    |      běží vždy, i s omezeným pohybem
+    |
+    +-- 2. IF chybí třída ek-motion?
+    |         yes -> konec
+    |         no  -> pokračovat
+    |
+    +-- 3. Schovat, co má najet                        [hideContentToReveal, markForReveal]
+    |
+    +-- 4. Ukázat to, až se k tomu doscrolluje         [revealOnScroll, reveal]
+           IF je to číslo ve statistikách?
+              yes -> dopočítat ho                      [runCounter, parseCounter, counterValue]
+                     IF je to rozsah (2–4)?
+                        yes -> nechat, jak je
+                        no  -> počítat, pak ukázat „fakt!“
+              no  -> jen najet
+```
+
+**Rozhodnutí**
+
+- Formulář jen otevře e-mail návštěvníka, protože web nemá server. Jestli se poštovní program
+  opravdu otevřel, stránka nepozná, a proto pod formulářem nabídne i telefon.
+- Obsah schovává až třída `ek-motion`, kterou přidává skript. Bez JavaScriptu tak nikdy
+  nezůstane neviditelný.
+- `0 Kč` se počítá dolů (z 590), ostatní čísla nahoru od nuly.
+
+## Jak program funguje: `build.py`
+
+Sbalí celý web do jednoho souboru, který jde otevřít offline nebo poslat e-mailem.
+
+**Vstup:** `index.html` a soubory v `assets/`
+**Výstup:** `dist/eklub.html`
+
+```
+SBALIT WEB                                             [main]
+|
++-- 1. Načíst index.html
++-- 2. Vyhodit přednačítání souborů                    [remove_preloads]
++-- 3. Vložit styly i s fonty                          [inline_styles]
++-- 4. Vložit skripty                                  [inline_scripts]
++-- 5. Vložit obrázky                                  [inline_images]
++-- 6. IF zbyl odkaz do assets/?                       [check_nothing_left]
+|         yes -> skončit chybou
+|         no  -> pokračovat
++-- 7. Zapsat dist/eklub.html a vypsat velikost        [write_bundle]
+```
+
+**Rozhodnutí**
+
+- Zapomenutý odkaz build zastaví: offline by místo obrázku nebylo nic. Proto se `assets/` nesmí
+  objevit ani v komentářích uvnitř skriptů a HTML.
+
+## Nasazení
+
+Web běží na **https://eklub.ll.land** přes GitHub Pages. Každý push do `main` ho nasadí
+(`.github/workflows/deploy.yml`), nasazený commit je v `/version.txt`. Doména je CNAME na
+`liberland.github.io` v DNS zóně `ll.land`.
+
 ## Odchylky od designu
 
 Design je převzatý 1:1 (markup, třídy, tokeny, ilustrace, fonty). Změněno bylo jen to, bez čeho

@@ -24,7 +24,10 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 }</script>
 </head>
 <body>
+<!-- Class prefixes: ek-* are components from the design (components.css), w-* is the layout of this
+     page (page.css). data-ek-* attributes are read by the scripts at the end. -->
 <div class="ek">
+<!-- Header: stays at the top. Below 960 px the menu hides behind the "Menu" button (main.js). -->
 <header class="ek-header" data-ek-header>
   <div class="ek-header__in">
     <a href="#" class="ek-header__logo" aria-label="eKLUB – úvod"><span data-ek-logo style="display:block;height:34px"></span></a>
@@ -42,6 +45,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 </header>
 
 <main>
+<!-- Hero: the main promise and the way to the form -->
 <section class="w-hero">
   <div class="ek-wrap w-hero__grid">
     <div class="w-hero__copy">
@@ -61,10 +65,13 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- Running strip. The four phrases are there twice: the row moves by half its width and starts
+     again, so the copy hides the jump. Change both copies together. -->
 <div class="w-ticker" aria-hidden="true"><div class="w-ticker__row">
   <span>Mluvte od první minuty</span><i>✳</i><span>Speak from minute one</span><i>✳</i><span>Ve dvojicích, ne v lavicích</span><i>✳</i><span>No strict professors</span><i>✳</i><span>Mluvte od první minuty</span><i>✳</i><span>Speak from minute one</span><i>✳</i><span>Ve dvojicích, ne v lavicích</span><i>✳</i><span>No strict professors</span><i>✳</i>
 </div></div>
 
+<!-- Numbers: motion.js counts up those that are a single number and leaves "2–4" alone -->
 <section class="ek-section" style="padding-block: var(--space-8)">
   <div class="ek-wrap w-stats">
     <div class="ek-stat"><b>20</b><span>let zkušeností s výukou angličtiny</span></div>
@@ -74,6 +81,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- What we do: four cards leading to the sections below -->
 <section class="ek-section ek-section--sunken" id="kurzy">
   <div class="ek-wrap">
     <div class="ek-head">
@@ -90,6 +98,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- Individual and group courses. The left column stays in view while the courses scroll. -->
 <section class="ek-section" id="individualni">
   <div class="ek-wrap w-split">
     <div style="display:grid;gap:var(--space-5);position:sticky;top:96px">
@@ -114,6 +123,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- Reasons to choose eKLUB. The numbers in the list are drawn by CSS. -->
 <section class="ek-section ek-section--sunken">
   <div class="ek-wrap w-split">
     <div class="ek-head" style="margin:0">
@@ -133,6 +143,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- Company courses and past clients -->
 <section class="ek-section ek-section--cobalt" id="firmy">
   <div class="ek-wrap w-biz">
     <div style="display:grid;gap:var(--space-5)">
@@ -154,6 +165,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- Summer camp and translations, side by side on wide screens -->
 <section class="ek-section">
   <div class="ek-wrap w-duo">
     <div class="ek-card ek-card--mint" id="tabor" style="background:var(--mint);color:var(--on-mint)">
@@ -173,6 +185,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </section>
 
+<!-- Contact and form. main.js reads the fields by name (t, jmeno, firma, email, telefon, zprava)
+     and the topics by value, so renaming one here means renaming it there and in data-ek-topic. -->
 <section class="ek-section ek-section--sunken" id="kontakt">
   <div class="ek-wrap w-contact">
     <div style="display:grid;gap:var(--space-5);align-content:start">
@@ -206,9 +220,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     </form>
   </div>
 </section>
+<!-- Closing drawing, decoration only -->
 <div class="ek-chainband" aria-hidden="true"><img class="ek-chain" src="assets/img/retez.svg" alt="" width="1200" height="150"><p class="ek-hand" style="display:block;text-align:center;margin-top:8px;transform:rotate(-2deg)">Přidejte se do klubu!</p></div>
 </main>
 
+<!-- Footer: links, contact and the legal details of the association -->
 <footer class="ek-footer">
   <div class="ek-wrap">
     <div class="ek-footer__grid">
@@ -221,6 +237,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   </div>
 </footer>
 </div>
+<!-- Last in the body: the scripts need the whole page to exist. motion.js runs after main.js. -->
 <script src="assets/js/main.js"></script>
 <script src="assets/js/motion.js"></script>
 </body>

@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
-            --exclude 'build.py' --exclude 'README.md' --exclude 'netlify.toml' --exclude '.gitignore' ./ _site/
+            --exclude 'build.py' --exclude 'tests' --exclude 'README.md' --exclude 'netlify.toml' --exclude '.gitignore' ./ _site/
           echo "${{ github.sha }}" > _site/version.txt
       - uses: actions/upload-pages-artifact@v4
         with:

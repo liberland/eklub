@@ -126,6 +126,26 @@ SBALIT WEB                                             [main]
 - Zapomenutý odkaz build zastaví: offline by místo obrázku nebylo nic. Proto se `assets/` nesmí
   objevit ani v komentářích uvnitř skriptů a HTML.
 
+## Testy
+
+```
+node --test
+python3 -m unittest discover tests
+```
+
+Trvají pod sekundu a nepotřebují prohlížeč ani instalaci (stačí Node.js 22 a Python 3). GitHub je
+spouští u každého pull requestu.
+
+| Soubor | Co hlídá |
+|---|---|
+| `tests/main.test.js` | mobilní menu, předvolba tématu, text a adresa e-mailu z formuláře |
+| `tests/motion.test.js` | která sekce je v menu označená, pořadí nájezdů, počítadla |
+| `tests/eklub.test.js` | ikony a logo; každá ikona použitá v `index.html` existuje |
+| `tests/test_build.py` | vložení stylů, fontů, skriptů a obrázků do jednoho souboru |
+
+**Nepokryto:** vzhled stránky, samotné spuštění animací při scrollu a to, jestli se návštěvníkovi
+opravdu otevře poštovní program. To je potřeba zkontrolovat v prohlížeči.
+
 ## Nasazení
 
 Web běží na **https://eklub.ll.land** přes GitHub Pages. Každý push do `main` ho nasadí
